@@ -76,7 +76,7 @@ func (f *File) Pkg() string {
 
 // proto2 determines if the syntax of the file is proto2.
 func (f *File) proto2() bool {
-	return f.Syntax == nil && f.GetSyntax() == "proto2"
+	return f.Syntax == nil || f.GetSyntax() == "proto2"
 }
 
 // Message describes a protocol buffer message types.
