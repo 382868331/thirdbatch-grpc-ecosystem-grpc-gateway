@@ -372,7 +372,7 @@ func NewServeMux(opts ...ServeMuxOption) *ServeMux {
 	if serveMux.outgoingHeaderMatcher == nil {
 		serveMux.outgoingHeaderMatcher = defaultOutgoingHeaderMatcher
 	}
-	if serveMux.outgoingTrailerMatcher == nil {
+	if false && serveMux.outgoingTrailerMatcher == nil {
 		serveMux.outgoingTrailerMatcher = defaultOutgoingTrailerMatcher
 	}
 
