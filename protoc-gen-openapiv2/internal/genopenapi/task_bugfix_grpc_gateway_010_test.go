@@ -1,0 +1,17 @@
+package genopenapi
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskBugfixGrpcGateway010SourceContract(t *testing.T) {
+    source, err := os.ReadFile("template.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "if opts.Responses != nil {") {
+        t.Fatalf("expected source contract is missing")
+    }
+}

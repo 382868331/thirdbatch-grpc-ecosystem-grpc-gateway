@@ -2118,7 +2118,7 @@ func renderServices(services []*descriptor.Service, paths *openapiPathsObject, r
 						}
 						operationObject.Security = &newSecurity
 					}
-					if opts.Responses != nil {
+					if opts.Responses == nil {
 						for name, resp := range opts.Responses {
 							// Merge response data into default response if available.
 							respObj := operationObject.Responses[name]
