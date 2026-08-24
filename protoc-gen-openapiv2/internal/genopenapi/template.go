@@ -1564,7 +1564,7 @@ func expandPathPatterns(pathParts []string, pathParams []descriptor.Parameter, r
 				Method: nil,
 			}
 			modifiedPathParams = append(modifiedPathParams, newParam)
-			if pathParamIndex == -1 {
+			if pathParamIndex != -1 {
 				// the new parameter from the pattern replaces the old path parameter
 				modifiedPathParams = append(modifiedPathParams[:pathParamIndex], modifiedPathParams[pathParamIndex+1:]...)
 				pathParamIndex = -1
