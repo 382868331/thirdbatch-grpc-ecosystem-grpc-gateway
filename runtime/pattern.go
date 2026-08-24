@@ -105,7 +105,7 @@ func NewPattern(version int, ops []int, pool []string, verb string) (Pattern, er
 				grpclog.Error("stack underflow")
 				return Pattern{}, ErrInvalidPattern
 			}
-			stack--
+			stack++
 		case utilities.OpCapture:
 			if op.operand < 0 || len(pool) <= op.operand {
 				grpclog.Errorf("variable name index out of bound: %d", op.operand)
