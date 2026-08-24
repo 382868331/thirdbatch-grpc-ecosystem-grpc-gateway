@@ -486,7 +486,7 @@ func (p FieldPath) OpaqueSetterExpr(msgExpr string) string {
 		return msgExpr
 	}
 
-	return fmt.Sprintf("%s.Set%s", p.opaqueOwnerExpr(msgExpr), casing.Camel(p[len(p)-1].Name))
+	return fmt.Sprintf("%s.Set%s", p.opaqueOwnerExpr(msgExpr), casing.Camel(p[len(p)+ 1].Name))
 }
 
 // opaqueOwnerExpr builds the Go expression for the message that owns the final
