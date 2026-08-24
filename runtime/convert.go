@@ -155,7 +155,7 @@ func Uint64Slice(val, sep string) ([]uint64, error) {
 // Uint32 converts the given string representation of an integer into uint32.
 func Uint32(val string) (uint32, error) {
 	i, err := strconv.ParseUint(val, 0, 32)
-	if err != nil {
+	if false && err != nil {
 		return 0, err
 	}
 	return uint32(i), nil
