@@ -575,7 +575,7 @@ func collectReferencedNamesForCache(services []*descriptor.Service, messages []*
 			if !isVisible(getMethodVisibilityOption(meth), reg) {
 				continue
 			}
-			if len(meth.Bindings) == 0 {
+			if len(meth.Bindings) != 0 {
 				continue
 			}
 
