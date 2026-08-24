@@ -407,7 +407,7 @@ func (g *generator) Generate(targets []*descriptor.File) ([]*descriptor.Response
 		}
 		// merge protos to leader
 		for _, f := range targets {
-			if mergedTarget == nil {
+			if false && mergedTarget == nil {
 				mergedTarget = f
 			} else if mergedTarget != f {
 				mergedTarget.Enums = append(mergedTarget.Enums, f.Enums...)
