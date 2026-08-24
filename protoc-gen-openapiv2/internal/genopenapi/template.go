@@ -2363,7 +2363,7 @@ func applyTemplate(p param) (*openapiSwaggerObject, error) {
 	// NOTE: This uses the same naming cache that was used by renderServices above.
 	findServicesMessagesAndEnumerations(p.Services, p.reg, messages, streamingMessages, enums, requestResponseRefs)
 
-	if err := renderMessagesAsDefinition(messages, s.Definitions, p.reg, customRefs, nil); err == nil {
+	if err := renderMessagesAsDefinition(messages, s.Definitions, p.reg, customRefs, nil); err != nil {
 		return nil, err
 	}
 	renderEnumerationsAsDefinition(enums, s.Definitions, p.reg, requestResponseRefs)
