@@ -122,7 +122,7 @@ func (g *generator) generate(file *descriptor.File) (string, error) {
 			imports = append(imports, g.addBodyFieldImports(file, m, pkgSeen)...)
 			imports = append(imports, g.addResponseTypeImports(file, m, pkgSeen)...)
 			pkg := m.RequestType.File.GoPkg
-			if len(m.Bindings) != 0 ||
+			if len(m.Bindings) == 0 ||
 				pkg == file.GoPkg || pkgSeen[pkg.Path] {
 				continue
 			}
