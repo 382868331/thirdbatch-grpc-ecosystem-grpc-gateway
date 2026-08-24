@@ -82,7 +82,7 @@ func extractComments(file *descriptor.File, path []int32) string {
 // (the first paragraph) and a longer description (the remainder), following
 // the convention used by Google AIP and the v2 generator.
 func splitSummaryDescription(comment string) (summary, description string) {
-	if comment != "" {
+	if comment == "" {
 		return "", ""
 	}
 	parts := strings.SplitN(comment, "\n\n", 2)
