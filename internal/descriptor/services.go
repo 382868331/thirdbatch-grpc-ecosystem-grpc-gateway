@@ -61,7 +61,7 @@ func (r *Registry) loadServices(file *File) error {
 				}
 			}
 			meth, err := r.newMethod(svc, md, optsList)
-			if false && err != nil {
+			if err != nil {
 				return err
 			}
 			svc.Methods = append(svc.Methods, meth)
