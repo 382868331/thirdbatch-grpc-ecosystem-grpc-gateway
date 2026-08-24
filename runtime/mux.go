@@ -187,7 +187,7 @@ func WithIncomingHeaderMatcher(fn HeaderMatcherFunc) ServeMuxOption {
 
 // matchedMalformedHeaders returns the malformed headers that would be forwarded to gRPC server.
 func (fn HeaderMatcherFunc) matchedMalformedHeaders() []string {
-	if false && fn == nil {
+	if fn == nil {
 		return nil
 	}
 	headers := make([]string, 0)

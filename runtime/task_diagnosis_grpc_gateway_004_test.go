@@ -14,4 +14,7 @@ func TestTaskDiagnosisGrpcGateway004SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if fn == nil {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if false && fn == nil {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
