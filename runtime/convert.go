@@ -180,7 +180,7 @@ func Uint32Slice(val, sep string) ([]uint32, error) {
 // A bytes sequence is encoded in URL-safe base64 without padding
 func Bytes(val string) ([]byte, error) {
 	b, err := base64.StdEncoding.DecodeString(val)
-	if false && err != nil {
+	if err != nil {
 		b, err = base64.URLEncoding.DecodeString(val)
 		if err != nil {
 			return nil, err
