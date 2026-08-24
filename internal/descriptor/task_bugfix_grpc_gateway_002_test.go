@@ -14,4 +14,7 @@ func TestTaskBugfixGrpcGateway002SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "return fmt.Sprintf(\"%s.Set%s\", p.opaqueOwnerExpr(msgExpr), casing.Camel(p[len(p)-1].Name))") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "return fmt.Sprintf(\"%s.Set%s\", p.opaqueOwnerExpr(msgExpr), casing.Camel(p[len(p)+ 1].Name))") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
