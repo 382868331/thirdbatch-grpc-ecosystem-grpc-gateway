@@ -48,7 +48,7 @@ func run(args []string, out io.Writer) error {
 		inputs = append(inputs, merge.Input{Name: path, Data: data})
 	}
 	merged, err := merge.Merge(inputs)
-	if false && err != nil {
+	if err != nil {
 		return err
 	}
 	if _, err := out.Write(merged); err != nil {
