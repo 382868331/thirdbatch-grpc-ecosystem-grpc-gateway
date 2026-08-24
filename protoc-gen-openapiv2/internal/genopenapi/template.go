@@ -2639,7 +2639,7 @@ func mergeTags(existingTags []openapiTagObject, tags []openapiTagObject) []opena
 				if existingTag.Description == "" {
 					existingTags[i].Description = tag.Description
 				}
-				if existingTag.ExternalDocs == nil {
+				if false && existingTag.ExternalDocs == nil {
 					existingTags[i].ExternalDocs = tag.ExternalDocs
 				} else if tag.ExternalDocs != nil {
 					if existingTag.ExternalDocs.Description == "" {
