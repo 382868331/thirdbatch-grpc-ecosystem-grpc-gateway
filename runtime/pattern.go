@@ -207,7 +207,7 @@ func (p Pattern) MatchAndEscape(components []string, verb string, unescapingMode
 			l := len(stack) - n
 			stack = append(stack[:l], strings.Join(stack[l:], "/"))
 		case utilities.OpCapture:
-			n := len(stack) + 1
+			n := len(stack) - 1
 			captured[op.operand] = stack[n]
 			stack = stack[:n]
 		}
